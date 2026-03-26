@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Rose Gurung</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #fdf8f8;
+      --text: #1a1a1a;
+      --muted: #7a6a6a;
+      --accent: #a84f6a;
+      --accent-light: #faeaee;
+      --warm: #f5eef1;
+      --warm-text: #8a3a52;
+      --border: #ece0e3;
+      --max-w: 740px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 16px;
+      border-top: 3px solid var(--accent);
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      background: var(--bg);
+      z-index: 100;
+      padding: 0 2rem;
+    }
+    nav ul {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      gap: 0;
+      list-style: none;
+      height: 48px;
+      align-items: center;
+      justify-content: flex-end;
+      border-bottom: 1px solid var(--border);
+    }
+    nav li { border-left: 1px solid var(--border); }
+    nav li:last-child { border-right: 1px solid var(--border); }
+    nav a {
+      display: block;
+      text-decoration: none;
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      padding: 0 1rem;
+      color: var(--muted);
+      transition: color 0.15s, background 0.15s;
+      line-height: 48px;
+    }
+    nav a:hover { color: var(--accent); background: var(--accent-light); }
+
+    /* ── LAYOUT ── */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    section { padding: 4rem 0; }
+
+    /* section label */
+    h2 {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    h2::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── HERO ── */
+    #hero {
+      padding: 6rem 0 4.5rem;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+    #hero::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: linear-gradient(to bottom, var(--accent), transparent);
+      opacity: 0.35;
+    }
+    #hero h1 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 300;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 0;
+      color: var(--text);
+    }
+    #hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+      display: inline;
+    }
+    #hero .divider {
+      width: 2.5rem;
+      height: 1px;
+      background: var(--accent);
+      margin: 1.5rem 0;
+      opacity: 0.5;
+    }
+    #hero .tagline {
+      font-size: 0.97rem;
+      font-weight: 300;
+      color: var(--muted);
+      max-width: 500px;
+      margin-bottom: 2.5rem;
+      margin-top: 0;
+      line-height: 1.75;
+    }
+    .contact-line {
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: var(--muted);
+      display: flex;
+      gap: 0;
+      flex-wrap: wrap;
+    }
+    .contact-line a, .contact-line span {
+      color: var(--muted);
+      text-decoration: none;
+      padding: 0.3rem 0.9rem;
+      border: 1px solid var(--border);
+      margin-right: -1px;
+      transition: color 0.15s, background 0.15s;
+      font-size: 0.78rem;
+    }
+    .contact-line a:first-child, .contact-line span:first-child { border-radius: 3px 0 0 3px; }
+    .contact-line span:last-child { border-radius: 0 3px 3px 0; }
+    .contact-line a:hover { color: var(--accent); background: var(--accent-light); }
+
+    /* ── ABOUT ── */
+    #about p {
+      color: #3a3030;
+      margin-bottom: 1.1rem;
+      font-weight: 300;
+    }
+    #about p:last-child { margin-bottom: 0; }
+
+    /* ── PILL LIST ── */
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+    }
+    .pill {
+      font-size: 0.74rem;
+      font-weight: 400;
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: 2px;
+      padding: 0.25rem 0.7rem;
+      letter-spacing: 0.03em;
+      opacity: 0.85;
+    }
+
+    /* ── CURRENTLY ── */
+    #currently .row {
+      display: flex;
+      gap: 1.5rem;
+      align-items: baseline;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    #currently .row:first-child { border-top: 1px solid var(--border); }
+    #currently .row-label {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      min-width: 90px;
+    }
+    #currently .row-text {
+      font-size: 0.93rem;
+      font-weight: 300;
+      color: #3a3030;
+    }
+
+    /* ── PUBLICATIONS ── */
+    .pub { margin-bottom: 2.25rem; }
+    .pub:last-child { margin-bottom: 0; }
+    .pub-title {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      font-weight: 300;
+      margin-bottom: 0.35rem;
+      line-height: 1.5;
+      color: var(--text);
+    }
+    .pub-authors {
+      font-size: 0.82rem;
+      font-weight: 300;
+      color: var(--muted);
+      margin-bottom: 0.45rem;
+    }
+    .pub-authors strong { color: var(--text); font-weight: 500; }
+    .pub-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+    .pub-venue {
+      font-size: 0.73rem;
+      font-weight: 500;
+      display: inline-block;
+      background: var(--accent-light);
+      color: var(--accent);
+      padding: 0.2rem 0.6rem;
+      border-radius: 2px;
+      letter-spacing: 0.04em;
+    }
+    .pub-venue.neurips {
+      background: var(--warm);
+      color: var(--warm-text);
+    }
+    .pub-note {
+      font-size: 0.77rem;
+      font-weight: 300;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    /* ── EXPERIENCE ── */
+    .exp-item { margin-bottom: 2.25rem; }
+    .exp-item:last-child { margin-bottom: 0; }
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 0.15rem;
+    }
+    .exp-role { font-weight: 500; font-size: 0.93rem; }
+    .exp-date {
+      font-size: 0.77rem;
+      font-weight: 300;
+      color: var(--muted);
+      white-space: nowrap;
+      padding-top: 2px;
+    }
+    .exp-org {
+      font-size: 0.85rem;
+      font-weight: 300;
+      color: var(--muted);
+      margin-bottom: 0.45rem;
+    }
+    .exp-desc { font-size: 0.9rem; font-weight: 300; color: #4a3838; }
+
+    /* ── PROJECTS ── */
+    .proj-item {
+      padding: 1.5rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      margin: 0 -0.75rem;
+      border-radius: 4px;
+      transition: background 0.2s;
+    }
+    .proj-item:hover { background: var(--accent-light); }
+    .proj-item:first-child { padding-top: 0; }
+    .proj-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .proj-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 0.4rem;
+    }
+    .proj-title { font-weight: 500; font-size: 0.93rem; }
+    .proj-year {
+      font-size: 0.77rem;
+      font-weight: 300;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .proj-desc { font-size: 0.88rem; font-weight: 300; color: #4a3838; }
+
+
+    /* ── EDUCATION ── */
+    .edu-item { margin-bottom: 2rem; }
+    .edu-item:last-child { margin-bottom: 0; }
+    .edu-degree { font-weight: 500; font-size: 0.93rem; }
+    .edu-school {
+      font-size: 0.85rem;
+      font-weight: 300;
+      color: var(--muted);
+      margin: 0.15rem 0 0.3rem;
+    }
+    .edu-meta { font-size: 0.81rem; font-weight: 300; color: #6a5a5a; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      font-size: 0.75rem;
+      font-weight: 300;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 600px) {
+      .exp-header { flex-direction: column; gap: 0.1rem; }
+      .proj-header { flex-direction: column; gap: 0.1rem; }
+      nav ul { justify-content: flex-start; overflow-x: auto; }
+      #currently .row { flex-direction: column; gap: 0.3rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#currently">Currently</a></li>
+    <li><a href="#publications">Research</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="container">
+    <h1>Rose <em>Gurung</em></h1>
+    <div class="divider"></div>
+    <p class="tagline">
+      PhD candidate in Computer Science at the University of Maine. I build deep learning models that are competitive on benchmarks and transparent enough to actually trust — and I've found those two goals push each other in interesting directions.
+    </p>
+    <div class="contact-line">
+      <a href="mailto:rose.gurung@maine.edu">rose.gurung@maine.edu</a>
+      <span>+1 (207) 881-0468</span>
+      <span>Bangor, Maine</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <h2>About</h2>
+    <p>
+      I'm a PhD candidate at the University of Maine, advised by
+      <a href="mailto:chaofan.chen@maine.edu" style="color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent-light);">Chaofan Chen</a>.
+      My research involves building novel deep learning architectures and taking them all the way through — implementation, training at scale, ablations, user studies, benchmark comparisons. I tend to work on models where strong performance and interpretability are both on the table, and I've published at NeurIPS on an architecture that achieved state-of-the-art on both.
+    </p>
+    <p>
+      I've worked across computer vision, reinforcement learning, imitation learning, and biological
+      sequence modeling. A recurring theme in my research is building models that are not only
+      competitive on accuracy benchmarks but also interpretable — I find that the constraint of
+      explainability often pushes you toward cleaner, more principled architectures.
+    </p>
+
+    <div style="margin-top: 1.75rem;">
+      <h2 style="margin-bottom: 1rem;">Areas I've worked in</h2>
+      <div class="pill-list">
+        <span class="pill">Deep Learning</span>
+        <span class="pill">Computer Vision</span>
+        <span class="pill">Reinforcement Learning</span>
+        <span class="pill">Imitation Learning</span>
+        <span class="pill">Interpretable AI</span>
+        <span class="pill">Biological Sequence Modeling</span>
+        <span class="pill">Generative Models</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CURRENTLY -->
+<section id="currently">
+  <div class="container">
+    <h2>Currently</h2>
+    <div class="row">
+      <span class="row-label">Working on</span>
+      <p class="row-text">Exploring prototype-based models and concept bottleneck models — pushing on how much structure and interpretability you can build into an architecture before it starts costing you on benchmarks. Spoiler: usually less than you'd expect.</p>
+    </div>
+    <div class="row">
+      <span class="row-label">Looking for</span>
+      <p class="row-text">AI research internship roles for 2026–2027. I'm open to teams working on any area of applied or fundamental ML — I'd love to contribute strong implementation skills, bring a rigorous experimental approach, and keep learning from people doing interesting work.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PUBLICATIONS -->
+<section id="publications">
+  <div class="container">
+    <h2>Publications</h2>
+
+    <div class="pub">
+      <p class="pub-title">"ProtoPairNet: Interpretable Regression through Prototypical Pair Reasoning"</p>
+      <p class="pub-authors"><strong>Rose Gurung</strong>, Ronilo Ragodos, Chiyu Ma, Tong Wang, Chaofan Chen</p>
+      <div class="pub-meta">
+        <span class="pub-venue neurips">NeurIPS 2025</span>
+        <span class="pub-note">Novel architecture · SOTA results · first author</span>
+      </div>
+    </div>
+
+    <div class="pub">
+      <p class="pub-title">"Creating Interpretable Deep Learning Models to Identify Species Using Environmental DNA Sequences"</p>
+      <p class="pub-authors">Sam Waggoner, Jon Donnelly, <strong>Rose Gurung</strong>, Laura Jackson, Chaofan Chen</p>
+      <div class="pub-meta">
+        <span class="pub-venue">Scientific Reports 2025</span>
+        <span class="pub-note">Outperforms all prior baselines on eDNA classification</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <h2>Experience</h2>
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <p class="exp-role">Machine Learning Research Assistant</p>
+        <p class="exp-date">May 2023 – Present</p>
+      </div>
+      <p class="exp-org">NSF EPSCoR — Explainable and Adaptable AI for Advanced Manufacturing</p>
+      <p class="exp-desc">Designing and implementing deep learning systems that integrate interpretable modules into reinforcement learning and imitation learning pipelines. Work spans architecture design, training infrastructure, and experimental evaluation.</p>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <p class="exp-role">Machine Learning Research Assistant</p>
+        <p class="exp-date">Aug 2021 – May 2023</p>
+      </div>
+      <p class="exp-org">Maine-eDNA Graduate Education Workgroup</p>
+      <p class="exp-desc">Built and evaluated prototype-based CNNs for classifying environmental DNA sequences and identifying invasive species. The resulting model surpassed all traditional methods and contributed to a publication in Scientific Reports.</p>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <p class="exp-role">Teaching Assistant</p>
+        <p class="exp-date">Aug 2021 – May 2022</p>
+      </div>
+      <p class="exp-org">University of Maine, School of Computing and Information Science</p>
+      <p class="exp-desc">Supported Foundations of Computer Science and Introduction to Problem Solving Using Computer Programming.</p>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <p class="exp-role">Data Quality Assurance Engineer</p>
+        <p class="exp-date">Apr 2019 – Jun 2020</p>
+      </div>
+      <p class="exp-org">Deerwalk Services (now Cedar Gate Technologies), Kathmandu, Nepal</p>
+      <p class="exp-desc">Worked on data integrity and quality pipelines for a healthcare analytics platform serving population health management.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <h2>Projects</h2>
+
+    <div class="proj-item">
+      <div class="proj-header">
+        <p class="proj-title">Prototype Regression Network for Reinforcement Learning</p>
+        <p class="proj-year">2024</p>
+      </div>
+      <p class="proj-desc">Designed and integrated an interpretable prototype-based network (PRNet) into a PPO reinforcement learning agent (CarRacing) and supervised age estimation models. The goal was to make the model's reasoning process legible without sacrificing performance — validated through both benchmark metrics and user studies.</p>
+    </div>
+
+    <div class="proj-item">
+      <div class="proj-header">
+        <p class="proj-title">Behavioral Cloning with DAGGER for Robotic Manipulation</p>
+        <p class="proj-year">2023</p>
+      </div>
+      <p class="proj-desc">Implemented the DAGGER algorithm within a behavioral cloning framework to iteratively refine a learned policy using corrective expert feedback. Designed the training loop and evaluated policy convergence across manipulation tasks.</p>
+    </div>
+
+    <div class="proj-item">
+      <div class="proj-header">
+        <p class="proj-title">Interpretable Species Classification via Environmental DNA</p>
+        <p class="proj-year">2021–2023</p>
+      </div>
+      <p class="proj-desc">End-to-end development of a prototype-based CNN for identifying species from environmental DNA traces. Outperformed all prior baselines, including classical bioinformatics approaches. Involved extensive ablations and evaluation under real-world ecological conditions.</p>
+    </div>
+
+    <div class="proj-item">
+      <div class="proj-header">
+        <p class="proj-title">Cyclist Detection and Localization with Computer Vision</p>
+        <p class="proj-year">2022</p>
+      </div>
+      <p class="proj-desc">Applied YOLOv4 to detect and localize cyclists in live traffic footage. Evaluated model performance in dynamic real-world environments, beyond controlled benchmarks.</p>
+    </div>
+
+    <div class="proj-item">
+      <div class="proj-header">
+        <p class="proj-title">Classical Piano Music Generation with GANs</p>
+        <p class="proj-year">2022</p>
+      </div>
+      <p class="proj-desc">Trained generative adversarial networks on MIDI data to produce original classical piano pieces. Part research project, part an excuse to see what a model thinks Chopin sounds like.</p>
+    </div>
+
+    <div class="proj-item">
+      <div class="proj-header">
+        <p class="proj-title">Neural Network Compression via Pruning</p>
+        <p class="proj-year">2022</p>
+      </div>
+      <p class="proj-desc">Compared pruning strategies — weight magnitude, Pearson correlation, and feature-based selection — to compress neural networks with minimal accuracy loss. Systematic ablation study across architectures and datasets.</p>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <h2>Education</h2>
+
+    <div class="edu-item">
+      <p class="edu-degree">PhD in Computer Science <span style="font-weight:normal;color:var(--muted);">· in progress</span></p>
+      <p class="edu-school">University of Maine, Orono — Aug 2022–Present</p>
+      <p class="edu-meta">GPA 3.93 &nbsp;·&nbsp; Advisor: Chaofan Chen &nbsp;·&nbsp; Focus: Machine Learning</p>
+    </div>
+
+    <div class="edu-item">
+      <p class="edu-degree">MS in Computer Science</p>
+      <p class="edu-school">University of Maine, Orono — Aug 2021–May 2022</p>
+    </div>
+
+    <div class="edu-item">
+      <p class="edu-degree">BE in Electronics and Communications Engineering</p>
+      <p class="edu-school">Pulchowk Campus, IOE, Tribhuvan University — Nov 2014–Dec 2018</p>
+      <p class="edu-meta">Pulchowk is the most competitive engineering institution in Nepal &nbsp;·&nbsp; Electives: Big Data, Image Processing, AI</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- BEYOND -->
+<section id="beyond">
+  <div class="container">
+    <h2>Beyond Research</h2>
+    <p style="color:#444; font-size:0.97rem; max-width:540px;">
+      I play guitar, sing, paint, and ski. I performed with the Collegiate Chorale in 2022 and 2023
+      and have organized musical concerts and guitar workshops. The GAN music project was less of
+      an assignment and more of a personal experiment — I wanted to know if a model could generate
+      something I'd actually want to listen to.
+    </p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <h2>Contact</h2>
+    <p style="font-size:0.95rem;color:#444;margin-bottom:1rem;">
+      I'm actively looking for AI research internship opportunities. Email is the best way to reach me.
+    </p>
+    <div class="contact-line">
+      <a href="mailto:rose.gurung@maine.edu">rose.gurung@maine.edu</a>
+      <span>+1 (207) 881-0468</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Rose Gurung · University of Maine
+</footer>
+
+</body>
+</html>
